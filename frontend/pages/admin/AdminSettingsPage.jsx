@@ -50,10 +50,7 @@ function buildInitialState(saved) {
   };
 }
 
-function SettingsForm({ saved, onSave, onError }) {
-  const [tab, setTab] = useState(
-    saved.active_gateway === 'doku' ? 'doku' : 'poketo'
-  );
+function SettingsForm({ saved, tab, onTabChange, onSave, onError }) {
   const [f, setF] = useState(() => buildInitialState(saved));
   const [busyGw, setBusyGw] = useState(false);
   const [busyWa, setBusyWa] = useState(false);
@@ -68,23 +65,21 @@ function SettingsForm({ saved, onSave, onError }) {
   const currentMode = f[`${tab}_mode`] || 'sandbox';
   const isProd = currentMode === 'production';
 
-  // Aturan sama persis dengan server: aktivasi atau pindah ke Production butuh key lengkap
+  // Aturan sama dengan server: aktivasi atau pindah ke Production butuh key lengkap
   const problems = Object.entries(GATEWAYS)
     .filter(([g, gInfo]) => {
-      const mode = f[`${g}_mode`];
+      const mode = f[`${g}_mode`] || 'sandbox';
       const env = mode === 'production' ? 'live' : 'sandbox';
       const activating =
-        f.active_gateway === g || (mode === 'production' && saved[`${g}_mode`] !== mode);
-      return (
-        activating &&
-        !Object.keys(gInfo.creds).every(
-          (c) => saved[column(g, c, env)] || f[column(g, c, env)]?.trim()
-        )
+        f.active_gateway === g || (mode === 'production' && (saved[`${g}_mode`] || 'sandbox') !== mode);
+      if (!activating) return false;
+      return !Object.keys(gInfo.creds).every(
+        (c) => Boolean(saved[column(g, c, env)]) || Boolean(f[column(g, c, env)]?.trim())
       );
     })
     .map(
       ([g, gInfo]) =>
-        `Lengkapi kredensial ${gInfo.label} mode ${f[`${g}_mode`]} sebelum mengaktifkannya.`
+        `Lengkapi kredensial ${gInfo.label} mode ${f[`${g}_mode`] || 'sandbox'} sebelum mengaktifkannya.`
     );
 
   const currentTabProblems = problems.filter((p) => p.includes(info.label));
@@ -98,7 +93,6 @@ function SettingsForm({ saved, onSave, onError }) {
 
     if (f.active_gateway) body.active_gateway = f.active_gateway;
 
-    // Kirim field kredensial yang diisi saja
     for (const [, env] of ENVS) {
       for (const c of Object.keys(info.creds)) {
         const col = column(tab, c, env);
@@ -106,7 +100,6 @@ function SettingsForm({ saved, onSave, onError }) {
       }
     }
 
-    // Kirim objek config_json sesuai format asli
     const filled = info.fees.filter((item) => `${cfg[item.key] ?? ''}` !== '');
     if (filled.length) {
       body[`${tab}_config_json`] = {
@@ -169,8 +162,8 @@ function SettingsForm({ saved, onSave, onError }) {
   async function remove(col) {
     const matchesActiveEnv =
       saved.active_gateway === tab &&
-      ((saved[`${tab}_mode`] === 'production' && col.endsWith('_live_enc')) ||
-        (saved[`${tab}_mode`] !== 'production' && col.endsWith('_sandbox_enc')));
+      (((saved[`${tab}_mode`] || 'sandbox') === 'production' && col.endsWith('_live_enc')) ||
+        ((saved[`${tab}_mode`] || 'sandbox') !== 'production' && col.endsWith('_sandbox_enc')));
 
     if (matchesActiveEnv) {
       const otherGw = tab === 'poketo' ? 'DOKU' : 'Poketo';
@@ -200,7 +193,6 @@ function SettingsForm({ saved, onSave, onError }) {
         </p>
       </div>
 
-      {/* 1. Navigasi Tab Gateway (Hanya untuk berpindah tampilan) */}
       <section className="adm-set-card adm-set-card-sm" aria-label="Pilih Pengaturan Gateway">
         <span className="adm-set-label">Pilih Pengaturan Gateway</span>
         <div className="adm-set-seg-grid">
@@ -208,7 +200,7 @@ function SettingsForm({ saved, onSave, onError }) {
             type="button"
             aria-pressed={tab === 'poketo'}
             className={`adm-set-seg-btn ${tab === 'poketo' ? 'is-active' : ''}`}
-            onClick={() => setTab('poketo')}
+            onClick={() => onTabChange('poketo')}
           >
             Poketo
           </button>
@@ -216,14 +208,13 @@ function SettingsForm({ saved, onSave, onError }) {
             type="button"
             aria-pressed={tab === 'doku'}
             className={`adm-set-seg-btn ${tab === 'doku' ? 'is-active' : ''}`}
-            onClick={() => setTab('doku')}
+            onClick={() => onTabChange('doku')}
           >
             DOKU
           </button>
         </div>
       </section>
 
-      {/* 2. Kartu Pengaturan Gateway (Poketo / DOKU) */}
       <form className="adm-set-card" onSubmit={submitGateway} aria-label={`Pengaturan ${info.label}`}>
         <div className="adm-set-card-head">
           <h3 className="adm-set-card-title">{info.label}</h3>
@@ -232,7 +223,6 @@ function SettingsForm({ saved, onSave, onError }) {
           </span>
         </div>
 
-        {/* Toggle Jadikan Gateway Aktif */}
         <div className="adm-set-switch-box">
           <div className="adm-set-switch-copy">
             <span className="adm-set-switch-title">Jadikan Gateway Aktif</span>
@@ -252,7 +242,6 @@ function SettingsForm({ saved, onSave, onError }) {
           </button>
         </div>
 
-        {/* Toggle Mode Operasional */}
         <div className="adm-set-switch-box">
           <div className="adm-set-switch-copy">
             <span className="adm-set-switch-title">Mode Operasional</span>
@@ -273,7 +262,6 @@ function SettingsForm({ saved, onSave, onError }) {
           </div>
         </div>
 
-        {/* Label Akun */}
         <div className="adm-set-field">
           <label htmlFor={`${tab}-label`} className="adm-set-label">
             Label akun (opsional)
@@ -288,7 +276,6 @@ function SettingsForm({ saved, onSave, onError }) {
           />
         </div>
 
-        {/* Kredensial Sandbox & Production */}
         {ENVS.map(([mode, env, title]) => (
           <div className="adm-set-section" key={mode}>
             <h4 className="adm-set-section-title">Kredensial {title}</h4>
@@ -326,7 +313,6 @@ function SettingsForm({ saved, onSave, onError }) {
           </div>
         ))}
 
-        {/* Biaya */}
         <div className="adm-set-section">
           <h4 className="adm-set-section-title">Biaya</h4>
           <div className="adm-set-grid-2">
@@ -352,7 +338,6 @@ function SettingsForm({ saved, onSave, onError }) {
           </div>
         </div>
 
-        {/* Toggle Estimasi Biaya */}
         <div className="adm-set-toggle-row">
           <span className="adm-set-toggle-label">Tampilkan estimasi biaya ke pelanggan</span>
           <button
@@ -367,7 +352,6 @@ function SettingsForm({ saved, onSave, onError }) {
           </button>
         </div>
 
-        {/* Alert Validasi */}
         {currentTabProblems.map((p) => (
           <div role="alert" className="adm-set-alert adm-set-alert-error" key={p}>
             <span className="material-symbols-outlined adm-set-alert-icon" aria-hidden="true">
@@ -377,7 +361,6 @@ function SettingsForm({ saved, onSave, onError }) {
           </div>
         ))}
 
-        {/* Baris Tombol Aksi Gateway */}
         <div className="adm-set-action-grid">
           <button
             type="button"
@@ -403,7 +386,6 @@ function SettingsForm({ saved, onSave, onError }) {
         </div>
       </form>
 
-      {/* 3. Kartu Kontak Admin (Terpisah sepenuhnya) */}
       <form className="adm-set-card" onSubmit={submitWa} aria-label="Kontak Admin">
         <h3 className="adm-set-card-title">Kontak Admin</h3>
         <div className="adm-set-field">
@@ -452,13 +434,17 @@ export default function AdminSettingsPage() {
   const settings = useLoad('/settings');
   const [msg, setMsg] = useState({});
   const [version, setVersion] = useState(0);
+  const [tab, setTab] = useState(null);
+
+  const activeTab =
+    tab ?? (settings.data?.active_gateway === 'doku' ? 'doku' : 'poketo');
 
   async function save(body) {
     setMsg({});
     try {
       await api('/settings', { method: 'PUT', body });
       await settings.reload();
-      setVersion((v) => v + 1); // kosongkan input key
+      setVersion((v) => v + 1);
       setMsg({ ok: 'Pengaturan disimpan.' });
     } catch (e) {
       setMsg({ error: e.message });
@@ -477,6 +463,8 @@ export default function AdminSettingsPage() {
         <SettingsForm
           key={version}
           saved={settings.data}
+          tab={activeTab}
+          onTabChange={setTab}
           onSave={save}
           onError={(error) => setMsg({ error })}
         />
