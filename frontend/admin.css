@@ -1166,16 +1166,17 @@ mark { background:#ffd43b; margin-left:8px; padding:0 6px; font-size:12px; }
 
 /* Editor Actions */
 .adm-pkg-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   padding-top: 4px;
 }
 
 .adm-pkg-btn-cancel {
+  width: 100%;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   padding: 8px 12px;
   border: 0;
@@ -1196,10 +1197,12 @@ mark { background:#ffd43b; margin-left:8px; padding:0 6px; font-size:12px; }
 }
 
 .adm-pkg-btn-save {
+  width: 100%;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  padding: 8px 16px;
+  padding: 8px 12px;
   border: 0;
   border-radius: 12px;
   background-color: #2563eb;
@@ -1545,14 +1548,14 @@ mark { background:#ffd43b; margin-left:8px; padding:0 6px; font-size:12px; }
 
 /* Actions */
 .adm-stk-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   padding-top: 4px;
 }
 
 .adm-stk-btn-cancel {
+  width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1576,11 +1579,12 @@ mark { background:#ffd43b; margin-left:8px; padding:0 6px; font-size:12px; }
 }
 
 .adm-stk-btn-save {
+  width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 8px 16px;
+  padding: 8px 12px;
   border: 0;
   border-radius: 12px;
   background-color: #2563eb;
