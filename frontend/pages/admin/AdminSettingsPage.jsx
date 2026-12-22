@@ -8,11 +8,11 @@ const GATEWAYS = {
     placeholder: 'Contoh: ONKNET Utama',
     creds: { secret_key: 'Secret key', webhook_secret: 'Webhook secret' },
     fees: [
-      { key: 'persentase_dasar', label: 'Persentase Dasar %', step: 'any' },
+      { key: 'persentase_dasar', label: 'Persentase Dasar (%)', step: 'any' },
       { key: 'min_fee', label: 'Biaya Minimum Rp', step: 'any' },
       { key: 'max_fee', label: 'Biaya Maksimum Rp', step: 'any' },
       { key: 'fixed_fee_lte_100k', label: 'Biaya Tetap ≤ Rp 100rb', step: 'any' },
-      { key: 'percent_fee_gt_100k', label: 'Persentase > Rp 100rb %', step: 'any', full: true },
+      { key: 'percent_fee_gt_100k', label: 'Persentase > Rp 100rb (%)', step: 'any', full: true },
     ],
   },
   doku: {
@@ -20,11 +20,11 @@ const GATEWAYS = {
     placeholder: 'Contoh: ONKNET DOKU',
     creds: { client_id: 'Client ID', secret_key: 'Secret key' },
     fees: [
-      { key: 'percent_lte_100k', label: 'Persentase ≤ Rp 100rb %', step: 'any' },
-      { key: 'processing_fee_lte_100k', label: 'Biaya Proses ≤ Rp 100rb Rp', step: 'any' },
-      { key: 'percent_gt_100k', label: 'Persentase > Rp 100rb %', step: 'any' },
+      { key: 'percent_lte_100k', label: 'Persentase ≤ Rp 100rb (%)', step: 'any' },
+      { key: 'processing_fee_lte_100k', label: 'Biaya Proses ≤ Rp 100rb', step: 'any' },
+      { key: 'percent_gt_100k', label: 'Persentase > Rp 100rb (%)', step: 'any' },
       { key: 'processing_fee_gt_100k', label: 'Biaya Proses > Rp 100rb', step: 'any' },
-      { key: 'ppn_percent', label: 'PPN %', step: 'any', full: true },
+      { key: 'ppn_percent', label: 'PPN (%)', step: 'any', full: true },
     ],
   },
 };
