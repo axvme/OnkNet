@@ -8,7 +8,7 @@ function getMeta(pack, soldOut, promo) {
   if (name.includes('24')) return { text: 'Terlaris', cls: 'badge-green', desc: 'Aktif 24 jam penuh' };
   if (name.includes('7') || name.includes('minggu')) return { text: 'Mingguan', cls: 'badge-orange', desc: 'Internet 1 minggu' };
   if (name.includes('30') || name.includes('bulan')) return { text: 'Bulanan', cls: 'badge-purple', desc: 'Puas 30 hari penuh' };
-  return { text: 'Hemat', cls: 'badge-blue', desc: pack.fee != null ? `Biaya layanan ${rupiah(pack.fee)}` : 'Aktifasi instan' };
+  return { text: 'Hemat', cls: 'badge-blue', desc: pack.fee != null ? `Biaya layanan ${rupiah(pack.fee)}` : 'Aktivasi instan' };
 }
 
 export default function PackageCard({ pack, busy, disabled, onBuy, onCartClick }) {
@@ -21,12 +21,7 @@ export default function PackageCard({ pack, busy, disabled, onBuy, onCartClick }
     <article className={soldOut ? 'pkg-card empty' : 'pkg-card'}>
       <div className="pkg-top">
         <span className="pkg-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12.55a11 11 0 0 1 14.08 0" />
-            <path d="M1.42 9a16 16 0 0 1 21.16 0" />
-            <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-            <line x1="12" y1="20" x2="12.01" y2="20" />
-          </svg>
+          <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>wifi</span>
         </span>
         <span className={`pkg-badge ${meta.cls}`}>{meta.text}</span>
       </div>
@@ -48,11 +43,9 @@ export default function PackageCard({ pack, busy, disabled, onBuy, onCartClick }
           onClick={() => onCartClick?.(pack)}
           disabled={soldOut || pack.unavailable}
         >
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="9" cy="21" r="1" />
-            <circle cx="20" cy="21" r="1" />
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-          </svg>
+          <span className="material-symbols-outlined" style={{ fontSize: '18px' }} aria-hidden="true">
+            add_shopping_cart
+          </span>
         </button>
         <button
           type="button"
