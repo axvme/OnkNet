@@ -1,0 +1,35 @@
+name: Ekstrak File ZIP Otomatis
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil isi repo
+        uses: actions/checkout@v4
+
+      - name: Ekstrak ZIP dan rapikan folder
+        run: |
+          unzip -o onknet-app-siap-uji.zip
+          # Jika hasil ekstrak masuk ke dalam 1 folder pembungkus, pindahkan isinya ke luar
+          if [ ! -f package.json ]; then
+            SUBDIR=$(find . -maxdepth 2 -name "package.json" -printf "%h" | head -n 1)
+            if [ -n "$SUBDIR" ] && [ "$SUBDIR" != "." ]; then
+              cp -r "$SUBDIR"/. .
+              rm -rf "$SUBDIR"
+            fi
+          fi
+          rm -f onknet-app-siap-uji.zip
+
+      - name: Commit hasil ekstrak ke repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Ekstrak otomatis proyek ONKNET"
+          git push
