@@ -1,0 +1,18 @@
+header.site { display:grid; grid-template-columns:auto auto; padding:14px 14px 12px; gap:4px 8px; }
+header.site strong { font-size:clamp(14px,4.6vw,23px); white-space:nowrap; }
+header.site p { grid-column:1/-1; margin:0; color:#b9c8e0; }
+.status { justify-self:end; font-size:13px; white-space:nowrap; }
+.status::before { content:""; display:inline-block; width:8px; height:8px; margin-right:5px; border-radius:50%; background:#ff6b6b; }
+.status.on::before { background:#3ddc84; }
+.ticket { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+.ticket.empty { opacity:.65; }
+.ticket-top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:12px; border-bottom:2px dashed var(--line); }
+.ticket h2 { margin:0; font-size:28px; }
+.price { display:grid; text-align:right; } .price b { font-size:21px; color:var(--blue); }
+.ticket button { width:100%; margin-top:12px; }
+.promo, .fee { margin:8px 0 0; font-size:14px; } .promo mark { margin:0 4px 0 0; font-weight:700; }
+.timer { font-size:56px; font-weight:700; margin:8px 0; font-variant-numeric:tabular-nums; }
+.code { display:grid; gap:8px; padding:16px; margin:12px 0; background:var(--card); border:2px dashed var(--blue); border-radius:10px; text-align:center; }
+.code output { font-size:30px; font-weight:700; overflow-wrap:anywhere; user-select:all; }
+.button { display:block; padding:12px; border-radius:6px; text-align:center; font-weight:700; text-decoration:none; }
+.wa { background:#146c43; color:#fff; }
