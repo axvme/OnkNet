@@ -887,3 +887,477 @@ mark { background:#ffd43b; margin-left:8px; padding:0 6px; font-size:12px; }
   line-height: 14px;
   font-weight: 600;
 }
+
+/* =========================================================
+   ADMIN PACKAGES (Terjemahan langsung dari HTML Stitch)
+   Prefix terisolasi: .adm-pkg-
+   ========================================================= */
+.adm-pkg-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.adm-pkg-page-head-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.adm-pkg-page-title {
+  margin: 0;
+  font-family: 'Wix Madefor Display', sans-serif;
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.15px;
+  font-weight: 700;
+  color: #0b1c30;
+}
+
+.adm-pkg-page-subtitle {
+  margin: 0;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: #38485d;
+}
+
+.adm-pkg-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+
+.adm-pkg-add-btn:hover {
+  background-color: #0053db;
+}
+
+.adm-pkg-add-btn .material-symbols-outlined {
+  font-size: 16px;
+}
+
+/* Editor Card */
+.adm-pkg-editor {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(11, 28, 48, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adm-pkg-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.adm-pkg-editor-title {
+  margin: 0;
+  font-family: 'Wix Madefor Display', sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: #0b1c30;
+}
+
+.adm-pkg-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.adm-pkg-mode-badge--add {
+  background-color: #c5ffc8;
+  color: #002109;
+}
+
+.adm-pkg-mode-badge--edit {
+  background-color: #dbe1ff;
+  color: #00174b;
+}
+
+.adm-pkg-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.adm-pkg-grid-2--center {
+  align-items: center;
+}
+
+.adm-pkg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm-pkg-label {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  color: #38485d;
+}
+
+.adm-pkg-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  color: #0b1c30;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.adm-pkg-input::placeholder {
+  color: rgba(56, 72, 93, 0.6);
+}
+
+.adm-pkg-input--sm {
+  padding: 4px 8px;
+  background-color: #ffffff;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.adm-pkg-input--num {
+  font-variant-numeric: tabular-nums;
+}
+
+.adm-pkg-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px #2563eb;
+}
+
+/* Promo Box */
+.adm-pkg-promo-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adm-pkg-promo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.adm-pkg-promo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.adm-pkg-promo-title {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: #0b1c30;
+}
+
+.adm-pkg-promo-desc {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: #38485d;
+}
+
+/* Toggle Switches */
+.adm-pkg-switch {
+  width: 44px;
+  height: 24px;
+  border: 0;
+  border-radius: 9999px;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: #68788f;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease-out;
+}
+
+.adm-pkg-switch--on-primary {
+  background-color: #2563eb;
+  justify-content: flex-end;
+}
+
+.adm-pkg-switch-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.adm-pkg-switch--sm {
+  width: 40px;
+  height: 20px;
+}
+
+.adm-pkg-switch--on-success {
+  background-color: #006e2d;
+  justify-content: flex-end;
+}
+
+.adm-pkg-switch-thumb--sm {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Active Box */
+.adm-pkg-active-box {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.adm-pkg-active-text {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: #0b1c30;
+}
+
+/* Editor Actions */
+.adm-pkg-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.adm-pkg-btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background-color: #ba1a1a;
+  color: #ffffff;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 150ms ease-out;
+}
+
+.adm-pkg-btn-cancel:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.adm-pkg-btn-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 12px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+
+.adm-pkg-btn-save:hover:not(:disabled) {
+  background-color: #0053db;
+}
+
+.adm-pkg-btn-cancel .material-symbols-outlined,
+.adm-pkg-btn-save .material-symbols-outlined {
+  font-size: 16px;
+}
+
+/* Package List */
+.adm-pkg-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adm-pkg-list-title {
+  margin: 0;
+  font-family: 'Wix Madefor Display', sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: #0b1c30;
+}
+
+.adm-pkg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adm-pkg-item {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 2px 10px rgba(11, 28, 48, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.adm-pkg-item--editing {
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+.adm-pkg-item-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.adm-pkg-item-name-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.adm-pkg-item-name {
+  font-family: 'Wix Madefor Display', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #0b1c30;
+}
+
+.adm-pkg-promo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  border-radius: 9999px;
+  background-color: #dbe1ff;
+  color: #00174b;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+}
+
+.adm-pkg-item-meta {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: #38485d;
+  font-variant-numeric: tabular-nums;
+}
+
+.adm-pkg-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.adm-pkg-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 12px;
+  background-color: transparent;
+  color: #2563eb;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+
+.adm-pkg-edit-btn:hover {
+  background-color: #eef0ff;
+}
+
+.adm-pkg-edit-btn .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.adm-pkg-status-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 9999px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 150ms ease-out;
+}
+
+.adm-pkg-status-btn:hover {
+  opacity: 0.8;
+}
+
+.adm-pkg-status-btn--active {
+  background-color: #c5ffc8;
+  color: #002109;
+}
+
+.adm-pkg-status-btn--inactive {
+  background-color: #eef0ff;
+  color: #38485d;
+}
