@@ -31,14 +31,24 @@ export default function AdminLayout({ title, error, children }) {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={logout}
-            aria-label="Keluar dari Admin"
-            className="adm-dash-logout"
-          >
-            <span className="material-symbols-outlined" aria-hidden="true">logout</span>
-          </button>
+          <div className="adm-dash-header-actions">
+            <span
+              role="status"
+              aria-label="Gateway Aktif Poketo"
+              className="adm-dash-status-badge"
+            >
+              <span className="adm-dash-status-dot" aria-hidden="true" />
+              <span>Aktif</span>
+            </span>
+            <button
+              type="button"
+              onClick={logout}
+              aria-label="Keluar dari Admin"
+              className="adm-dash-logout"
+            >
+              <span className="material-symbols-outlined" aria-hidden="true">logout</span>
+            </button>
+          </div>
         </header>
 
         <main className="adm-dash-main">
