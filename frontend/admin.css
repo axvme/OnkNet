@@ -1392,3 +1392,246 @@ mark { background:#ffd43b; margin-left:8px; padding:0 6px; font-size:12px; }
   background-color: #006e2d;
   flex-shrink: 0;
 }
+
+/* =========================================================
+   ADMIN STOCK MASSAL (Terjemahan langsung dari HTML Stitch)
+   Prefix terisolasi: .adm-stk-
+   ========================================================= */
+.adm-stk-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm-stk-title {
+  margin: 0;
+  font-family: 'Wix Madefor Display', sans-serif;
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.15px;
+  font-weight: 700;
+  color: #0b1c30;
+}
+
+.adm-stk-subtitle {
+  margin: 0;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: #38485d;
+}
+
+/* Last Upload Summary Alert */
+.adm-stk-alert {
+  background-color: #c5ffc8;
+  color: #002109;
+  border: 1px solid rgba(0, 110, 45, 0.25);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-stk-alert-icon {
+  font-size: 20px;
+  color: #006e2d;
+  flex-shrink: 0;
+}
+
+.adm-stk-alert-text {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+/* Bulk Stock Form Card */
+.adm-stk-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(11, 28, 48, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adm-stk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm-stk-label {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: #0b1c30;
+}
+
+.adm-stk-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  color: #0b1c30;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.adm-stk-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px #2563eb;
+}
+
+/* Mode Selector */
+.adm-stk-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.adm-stk-mode-btn {
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+.adm-stk-mode-btn--active {
+  background-color: #dbe1ff;
+  color: #00174b;
+  border: 1px solid #2563eb;
+}
+
+.adm-stk-mode-btn--inactive {
+  background-color: #f8fafc;
+  color: #38485d;
+  border: 1px solid #e2e8f0;
+}
+
+/* Textarea */
+.adm-stk-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  color: #0b1c30;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  resize: vertical;
+}
+
+.adm-stk-textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px #2563eb;
+}
+
+/* Actions */
+.adm-stk-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.adm-stk-btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background-color: #ba1a1a;
+  color: #ffffff;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 150ms ease-out;
+}
+
+.adm-stk-btn-cancel:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.adm-stk-btn-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 12px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+
+.adm-stk-btn-save:hover:not(:disabled) {
+  background-color: #0053db;
+}
+
+.adm-stk-btn-save:disabled,
+.adm-stk-btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.adm-stk-btn-cancel .material-symbols-outlined,
+.adm-stk-btn-save .material-symbols-outlined {
+  font-size: 16px;
+}
+
+/* SOLD Policy Info */
+.adm-stk-info {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.adm-stk-info-icon {
+  font-size: 18px;
+  color: #2563eb;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.adm-stk-info-text {
+  margin: 0;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: #38485d;
+}
