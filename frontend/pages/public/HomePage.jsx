@@ -59,12 +59,12 @@ export default function HomePage() {
       <Header />
 
       <main className="home-main">
-        {/* Greeting Row + Notification & Avatar */}
+        {/* Greeting Row */}
         <section className="greeting-row">
           <div className="greeting-text">
             <h1>
               <span>Halo, Selamat Datang</span>
-              <span className="wave-emoji" aria-hidden="true">👋</span>
+              <span className="material-symbols-outlined wave-icon" aria-hidden="true">waving_hand</span>
             </h1>
             <p className="muted">Mau beli voucher hari ini?</p>
           </div>
@@ -76,10 +76,9 @@ export default function HomePage() {
               className="icon-circle"
               onClick={() => showInfo('Belum ada notifikasi baru.')}
             >
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-              </svg>
+              <span className="material-symbols-outlined" style={{ fontSize: '20px' }} aria-hidden="true">
+                notifications
+              </span>
               <span className="notif-dot" aria-hidden="true" />
             </button>
             <button
@@ -120,15 +119,14 @@ export default function HomePage() {
           <div className="hero-emblem" aria-hidden="true">
             <div className="glass-box">
               <div className="glass-wifi">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12.55a11 11 0 0 1 14.08 0" />
-                  <path d="M1.42 9a16 16 0 0 1 21.16 0" />
-                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-                  <line x1="12" y1="20" x2="12.01" y2="20" />
-                </svg>
+                <span className="material-symbols-outlined" style={{ fontSize: '24px' }}>wifi</span>
               </div>
               <span className="glass-label">ONKNET</span>
-              <span className="bolt-badge">⚡</span>
+              <span className="bolt-badge">
+                <span className="material-symbols-outlined" style={{ fontSize: '15px', fontVariationSettings: "'FILL' 1" }}>
+                  bolt
+                </span>
+              </span>
             </div>
           </div>
         </section>
@@ -136,10 +134,9 @@ export default function HomePage() {
         {/* Search & Sort Row */}
         <div className="search-row">
           <div className="search-box">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
+            <span className="material-symbols-outlined" style={{ fontSize: '20px' }} aria-hidden="true">
+              search
+            </span>
             <input
               type="search"
               placeholder="Cari voucher / operator..."
@@ -154,10 +151,9 @@ export default function HomePage() {
             className="sort-btn"
             onClick={() => setSortAsc((s) => !s)}
           >
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M7 15l5 5 5-5" />
-              <path d="M7 9l5-5 5 5" />
-            </svg>
+            <span className="material-symbols-outlined" style={{ fontSize: '20px' }} aria-hidden="true">
+              swap_vert
+            </span>
           </button>
         </div>
 
@@ -188,16 +184,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Bottom Quick Checkout Card Preview */}
+        {/* Quick Checkout Card Preview */}
         <section className="quick-checkout">
           <div className="quick-left">
             <span className="quick-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12.55a11 11 0 0 1 14.08 0" />
-                <path d="M1.42 9a16 16 0 0 1 21.16 0" />
-                <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-                <line x1="12" y1="20" x2="12.01" y2="20" />
-              </svg>
+              <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>wifi</span>
             </span>
             <div className="quick-text">
               <strong>Lanjutkan Pembelian</strong>
@@ -212,31 +203,31 @@ export default function HomePage() {
       <nav aria-label="Navigasi Utama" className="bottom-nav">
         <div className="bottom-nav-inner">
           <a href="/" aria-current="page" className="nav-item active">
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-              <polyline points="9 22 9 12 15 12 15 22" />
-            </svg>
+            <span className="material-symbols-outlined nav-icon-fill" aria-hidden="true">home</span>
             <span>Beranda</span>
           </a>
-          <a href="#pesanan" className="nav-item" onClick={(e) => { e.preventDefault(); showInfo('Buka link pesanan kamu setelah membayar untuk cek status.'); }}>
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="2" y="6" width="20" height="12" rx="2" />
-              <path d="M12 12h.01M17 12h.01M7 12h.01" />
-            </svg>
+          <a
+            href="#pesanan"
+            className="nav-item"
+            onClick={(e) => { e.preventDefault(); showInfo('Buka link pesanan kamu setelah membayar untuk cek status.'); }}
+          >
+            <span className="material-symbols-outlined" aria-hidden="true">confirmation_number</span>
             <span>Pesanan</span>
           </a>
-          <a href="#bantuan" className="nav-item" onClick={(e) => { e.preventDefault(); showInfo('Gunakan tombol "Hubungi admin lewat WA" di halaman status pesanan.'); }}>
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-            </svg>
+          <a
+            href="#bantuan"
+            className="nav-item"
+            onClick={(e) => { e.preventDefault(); showInfo('Gunakan tombol "Hubungi admin lewat WA" di halaman status pesanan.'); }}
+          >
+            <span className="material-symbols-outlined" aria-hidden="true">support_agent</span>
             <span>Bantuan</span>
           </a>
-          <a href="#profil" className="nav-item" onClick={(e) => { e.preventDefault(); showInfo('Fitur akun & login pembeli segera hadir.'); }}>
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-              <circle cx="12" cy="7" r="4" />
-            </svg>
+          <a
+            href="#profil"
+            className="nav-item"
+            onClick={(e) => { e.preventDefault(); showInfo('Fitur akun & login pembeli segera hadir.'); }}
+          >
+            <span className="material-symbols-outlined" aria-hidden="true">person</span>
             <span>Profil</span>
           </a>
         </div>
