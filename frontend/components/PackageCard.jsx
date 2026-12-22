@@ -1,20 +1,21 @@
 import { rupiah } from '../lib/publicApi.js';
 
-function getBadge(pack, soldOut, promo) {
-  if (soldOut) return { text: 'Habis', cls: 'badge-red' };
-  if (promo) return { text: pack.promo_label || 'Promo', cls: 'badge-orange' };
+function getMeta(pack, soldOut, promo) {
   const name = (pack.name || '').toLowerCase();
-  if (name.includes('24') || name.includes('hari')) return { text: 'Terlaris', cls: 'badge-green' };
-  if (name.includes('30') || name.includes('bulan')) return { text: 'Bulanan', cls: 'badge-purple' };
-  if (name.includes('7') || name.includes('minggu')) return { text: 'Mingguan', cls: 'badge-orange' };
-  return { text: 'Hemat', cls: 'badge-blue' };
+  if (soldOut) return { text: 'Habis', cls: 'badge-red', desc: 'Stok sedang habis' };
+  if (promo) return { text: pack.promo_label || 'Promo', cls: 'badge-orange', desc: 'Promo spesial aktif' };
+  if (name.includes('12')) return { text: 'Hemat', cls: 'badge-blue', desc: 'Aktif 12 jam nonstop' };
+  if (name.includes('24')) return { text: 'Terlaris', cls: 'badge-green', desc: 'Aktif 24 jam penuh' };
+  if (name.includes('7') || name.includes('minggu')) return { text: 'Mingguan', cls: 'badge-orange', desc: 'Internet 1 minggu' };
+  if (name.includes('30') || name.includes('bulan')) return { text: 'Bulanan', cls: 'badge-purple', desc: 'Puas 30 hari penuh' };
+  return { text: 'Hemat', cls: 'badge-blue', desc: pack.fee != null ? `Biaya layanan ${rupiah(pack.fee)}` : 'Aktifasi instan' };
 }
 
 export default function PackageCard({ pack, busy, disabled, onBuy, onCartClick }) {
   const promo = pack.is_promo && pack.promo_price;
   const price = promo ? pack.promo_price : pack.price;
   const soldOut = pack.stock === 0;
-  const badge = getBadge(pack, soldOut, promo);
+  const meta = getMeta(pack, soldOut, promo);
 
   return (
     <article className={soldOut ? 'pkg-card empty' : 'pkg-card'}>
@@ -27,12 +28,12 @@ export default function PackageCard({ pack, busy, disabled, onBuy, onCartClick }
             <line x1="12" y1="20" x2="12.01" y2="20" />
           </svg>
         </span>
-        <span className={`pkg-badge ${badge.cls}`}>{badge.text}</span>
+        <span className={`pkg-badge ${meta.cls}`}>{meta.text}</span>
       </div>
 
       <div className="pkg-body">
         <h3>{pack.name}</h3>
-        {pack.fee != null && <p className="pkg-desc">Biaya layanan {rupiah(pack.fee)}</p>}
+        <p className="pkg-desc">{meta.desc}</p>
         <div className="pkg-price-row">
           {promo && <s>{rupiah(pack.price)}</s>}
           <b>{rupiah(price)}</b>
@@ -43,18 +44,16 @@ export default function PackageCard({ pack, busy, disabled, onBuy, onCartClick }
         <button
           type="button"
           className="btn-cart"
-          aria-label={`Tambah ${pack.name} ke keranjang`}
+          aria-label={`Tambah paket ${pack.name} ke keranjang`}
           onClick={() => onCartClick?.(pack)}
           disabled={soldOut || pack.unavailable}
-          title="Keranjang (segera hadir)"
         >
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="9" cy="21" r="1" />
             <circle cx="20" cy="21" r="1" />
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
           </svg>
         </button>
-
         <button
           type="button"
           className="btn-buy"
