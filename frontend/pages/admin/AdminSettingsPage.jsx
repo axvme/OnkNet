@@ -50,7 +50,7 @@ function buildInitialState(saved) {
   };
 }
 
-function SettingsForm({ saved, onSave }) {
+function SettingsForm({ saved, onSave, onError }) {
   const [tab, setTab] = useState(
     saved.active_gateway === 'doku' ? 'doku' : 'poketo'
   );
@@ -166,8 +166,30 @@ function SettingsForm({ saved, onSave }) {
     set('wa_admin', saved.wa_admin || '');
   }
 
-  const remove = (col) =>
-    confirm('Hapus key ini?') && onSave({ clear: [col], confirm_production: true });
+  async function remove(col) {
+    const matchesActiveEnv =
+      saved.active_gateway === tab &&
+      ((saved[`${tab}_mode`] === 'production' && col.endsWith('_live_enc')) ||
+        (saved[`${tab}_mode`] !== 'production' && col.endsWith('_sandbox_enc')));
+
+    if (matchesActiveEnv) {
+      const otherGw = tab === 'poketo' ? 'DOKU' : 'Poketo';
+      onError?.(
+        `Tidak bisa menghapus key ${info.label} yang sedang aktif. Pindahkan gateway aktif ke ${otherGw} terlebih dahulu (atau ganti mode operasionalnya), lalu hapus key.`
+      );
+      scrollTo(0, 0);
+      return;
+    }
+
+    if (!confirm('Hapus key ini?')) return;
+
+    setBusyGw(true);
+    try {
+      await onSave({ clear: [col], confirm_production: true });
+    } finally {
+      setBusyGw(false);
+    }
+  }
 
   return (
     <div className="adm-set-main">
@@ -282,6 +304,7 @@ function SettingsForm({ saved, onSave }) {
                       <button
                         type="button"
                         className="adm-set-clear-btn"
+                        disabled={busyGw}
                         onClick={() => remove(col)}
                       >
                         Hapus key
@@ -293,7 +316,7 @@ function SettingsForm({ saved, onSave }) {
                     type="password"
                     autoComplete="new-password"
                     className="adm-set-input adm-set-input-mono"
-                    placeholder={saved[col] ? `Sudah terisi (${saved[col]})` : 'Belum diisi'}
+                    placeholder={saved[col] || 'Belum diisi'}
                     value={f[col] || ''}
                     onChange={(e) => set(col, e.target.value)}
                   />
@@ -450,7 +473,14 @@ export default function AdminSettingsPage() {
           {msg.ok}
         </p>
       )}
-      {settings.data && <SettingsForm key={version} saved={settings.data} onSave={save} />}
+      {settings.data && (
+        <SettingsForm
+          key={version}
+          saved={settings.data}
+          onSave={save}
+          onError={(error) => setMsg({ error })}
+        />
+      )}
     </AdminLayout>
   );
 }
