@@ -23,7 +23,6 @@ export default function Header() {
 
   return (
     <header className="site-stitch">
-      {/* Subtle Translucent Bubble Accents */}
       <div className="site-bubbles" aria-hidden="true">
         <span className="b1" />
         <span className="b2" />
@@ -33,7 +32,6 @@ export default function Header() {
       </div>
 
       <div className="site-top">
-        {/* White Brand Pill */}
         <a href="/" className="brand-pill" aria-label="ONKNET BERSAMA ALFANET">
           <svg viewBox="0 0 24 24" className="brand-wifi" fill="none" aria-hidden="true">
             <path d="M2.5 9.5C7.8 4.8 16.2 4.8 21.5 9.5" stroke="#DC2626" strokeWidth="2.4" strokeLinecap="round" />
@@ -49,7 +47,6 @@ export default function Header() {
           </div>
         </a>
 
-        {/* Right Controls: Theme Toggle + Online Pill */}
         <div className="site-controls">
           <button
             type="button"
@@ -57,16 +54,9 @@ export default function Header() {
             className="theme-btn"
             onClick={() => setDark((d) => !d)}
           >
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              {dark ? (
-                <>
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-                </>
-              ) : (
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              )}
-            </svg>
+            <span className="material-symbols-outlined" style={{ fontSize: '18px' }} aria-hidden="true">
+              {dark ? 'light_mode' : 'dark_mode'}
+            </span>
           </button>
 
           <span role="status" aria-label={online ? 'Layanan Online' : 'Layanan Offline'} className={online ? 'status on' : 'status'}>
@@ -78,7 +68,6 @@ export default function Header() {
 
       <p className="site-tagline">Cepat • Stabil • Lancar</p>
 
-      {/* Smooth Bottom Curve / Wave */}
       <svg viewBox="0 0 440 20" preserveAspectRatio="none" className="site-wave" aria-hidden="true">
         <path d="M0,6 Q110,18 220,10 T440,6 L440,20 L0,20 Z" />
       </svg>
