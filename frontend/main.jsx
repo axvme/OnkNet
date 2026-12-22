@@ -10,13 +10,6 @@ import OrderStatus from './pages/public/OrderStatusPage.jsx';
 const path = location.pathname.replace(/\/$/, '');
 const isAdmin = path.startsWith('/admin');
 
-// Load CSS sesuai halaman agar admin.css tidak merusak tampilan publik
-if (isAdmin) {
-  import('./admin.css');
-} else {
-  import('./public.css');
-}
-
 const routes = {
   '': Home,
   '/admin': Dashboard,
@@ -30,4 +23,13 @@ const Page = path.startsWith('/order/')
   ? OrderStatus
   : routes[path] || (() => <main>Halaman tidak ditemukan. <a href="/">Ke beranda</a></main>);
 
-createRoot(document.getElementById('root')).render(<Page />);
+async function start() {
+  if (isAdmin) {
+    await import('./admin.css');
+  } else {
+    await import('./public.css');
+  }
+  createRoot(document.getElementById('root')).render(<Page />);
+}
+
+start();
