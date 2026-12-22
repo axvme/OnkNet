@@ -1361,3 +1361,34 @@ mark { background:#ffd43b; margin-left:8px; padding:0 6px; font-size:12px; }
   background-color: #eef0ff;
   color: #38485d;
 }
+
+/* Header Actions & Gateway Status Badge (Terjemahan langsung dari HTML Stitch) */
+.adm-dash-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.adm-dash-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background-color: #c5ffc8;
+  color: #002109;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.adm-dash-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #006e2d;
+  flex-shrink: 0;
+}
